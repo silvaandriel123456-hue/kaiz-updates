@@ -1,2 +1,2 @@
 @echo off
-start "" "%~dp0KaizAtual\Kaiz.exe"
+start "" "%~dp0KaizWindowsLocal\Kaiz.exe"

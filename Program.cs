@@ -138,7 +138,7 @@ sealed class Dashboard : Form
     bool sampled;
     public Dashboard()
     {
-        Text="Kaiz | Otimizador"; ClientSize=new Size(940,615); BackColor=Terminal.Bg;
+        Text="Kaiz | Otimizador"; ClientSize=new Size(940,671); BackColor=Terminal.Bg;
         Font=Terminal.Mono(11); StartPosition=FormStartPosition.CenterScreen;
         FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false;
         var logo=new LogoStrip { Location=new Point(30,12),Size=new Size(340,98) }; Controls.Add(logo);
@@ -147,7 +147,7 @@ sealed class Dashboard : Form
         var line=new Panel { Location=new Point(32,150),Size=new Size(876,1),BackColor=Color.FromArgb(58,52,74) }; Controls.Add(line);
         Terminal.Label(this,"[ MONITORAMENTO ]",32,164,400,28,12,Terminal.Pink);
         Metric("CPU",32,cpu); Metric("RAM",326,ram); Metric("DISCO",620,disk);
-        var optimization=new Panel { Location=new Point(24,258),Size=new Size(892,212),BackColor=Terminal.RedPanel };
+        var optimization=new Panel { Location=new Point(24,258),Size=new Size(892,268),BackColor=Terminal.RedPanel };
         optimization.Paint+=(_,e)=>
         {
             using var pen=new Pen(Color.FromArgb(125,39,52));
@@ -160,24 +160,25 @@ sealed class Dashboard : Form
         Terminal.RedButton(optimization,"[ 3 ]  Temporários",8,102,420,46,(_,_)=>OpenTemp());
         Terminal.RedButton(optimization,"[ 4 ]  Atualizar dados",464,102,420,46,(_,_)=>UpdateMetrics());
         Terminal.RedButton(optimization,"[ 5 ]  Restaurar prioridades",8,158,420,46,(_,_)=>{ priorities.Restore(); message.Text="Prioridades dos jogos restauradas."; });
-        Terminal.RedButton(optimization,"[ 6 ]  Fechar Kaiz",464,158,420,46,(_,_)=>Close());
-        Terminal.Label(this,"────────────────────────────────────────────────────────────────────────────",32,477,876,25,10,Terminal.Dim);
-        Terminal.Label(this,"Escolha uma opção:",32,513,220,30,11,Terminal.Cyan);
-        var input=new TextBox { Location=new Point(254,509),Size=new Size(94,30),
+        Terminal.RedButton(optimization,"[ 7 ]  Otimizar Windows",464,158,420,46,(_,_)=>{ using var f=new WindowsOptionsWindow(); f.ShowDialog(this); });
+        Terminal.RedButton(optimization,"[ 6 ]  Fechar Kaiz",8,214,876,46,(_,_)=>Close());
+        Terminal.Label(this,"────────────────────────────────────────────────────────────────────────────",32,533,876,25,10,Terminal.Dim);
+        Terminal.Label(this,"Escolha uma opção:",32,569,220,30,11,Terminal.Cyan);
+        var input=new TextBox { Location=new Point(254,565),Size=new Size(94,30),
             BackColor=Terminal.Panel,ForeColor=Terminal.Red,BorderStyle=BorderStyle.FixedSingle,
             Font=Terminal.Mono(14,FontStyle.Bold),MaxLength=1,TabIndex=0 };
         Controls.Add(input);
-        Terminal.Label(this,"Pressione Enter para executar",365,513,440,30,10,Terminal.Dim);
-        message=Terminal.Label(this,"Aguardando opção de 1 a 6.",32,557,876,35,11,Terminal.Cyan);
-        input.KeyPress+=(_,e)=>{ if(!char.IsControl(e.KeyChar) && (e.KeyChar<'1' || e.KeyChar>'6')) e.Handled=true; };
+        Terminal.Label(this,"Pressione Enter para executar",365,569,440,30,10,Terminal.Dim);
+        message=Terminal.Label(this,"Aguardando opção de 1 a 7.",32,613,876,35,11,Terminal.Cyan);
+        input.KeyPress+=(_,e)=>{ if(!char.IsControl(e.KeyChar) && (e.KeyChar<'1' || e.KeyChar>'7')) e.Handled=true; };
         input.KeyDown+=(_,e)=>
         {
             if(e.KeyCode!=Keys.Enter) return;
             e.SuppressKeyPress=true;
             string choice=input.Text.Trim();
             input.Clear();
-            if(choice.Length!=1 || choice[0]<'1' || choice[0]>'6')
-            { message.Text="Digite um número de 1 a 6 e pressione Enter."; return; }
+            if(choice.Length!=1 || choice[0]<'1' || choice[0]>'7')
+            { message.Text="Digite um número de 1 a 7 e pressione Enter."; return; }
             var button=optimization.Controls.OfType<Button>()
                 .FirstOrDefault(b=>b.Text.StartsWith("[ "+choice+" ]",StringComparison.Ordinal));
             if(button==null) { message.Text="Opção indisponível."; return; }
