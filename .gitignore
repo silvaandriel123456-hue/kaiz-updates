@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+Aplicativo/
+KaizAtual/
+DistribuicaoKaiz/
+site/
+*.user
+*.suo
