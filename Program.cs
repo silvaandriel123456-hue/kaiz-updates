@@ -142,7 +142,8 @@ sealed class Dashboard : Form
         Font=Terminal.Mono(11); StartPosition=FormStartPosition.CenterScreen;
         FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false;
         var logo=new LogoStrip { Location=new Point(30,12),Size=new Size(340,98) }; Controls.Add(logo);
-        Terminal.Label(this,"WINDOWS PERFORMANCE TOOL",44,112,440,25,10,Terminal.Dim);
+        var version=typeof(Program).Assembly.GetName().Version?.ToString()??"local";
+        Terminal.Label(this,$"WINDOWS PERFORMANCE TOOL  |  v{version}",44,112,570,25,10,Terminal.Dim);
         Terminal.Label(this,"● SISTEMA ATIVO",740,43,180,28,11,Terminal.Cyan);
         var line=new Panel { Location=new Point(32,150),Size=new Size(876,1),BackColor=Color.FromArgb(58,52,74) }; Controls.Add(line);
         Terminal.Label(this,"[ MONITORAMENTO ]",32,164,400,28,12,Terminal.Pink);
